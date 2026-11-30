@@ -1,0 +1,16 @@
+librosa>=0.10.0
+soundfile
+audioread
+scikit-learn
+numpy
+matplotlib
+streamlit>=1.29.0
+
+# Optional training/notebook dependencies (SER_Training.ipynb)
+kagglehub
+seaborn
+tqdm
+
+# Required to run the CNN model (models/cnn.keras) locally:
+#   pip install tensorflow          # Linux / Windows / Intel Mac (Python 3.9-3.12)
+#   pip install tensorflow-macos    # Apple Silicon Mac (Python 3.9-3.12)

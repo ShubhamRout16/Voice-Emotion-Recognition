@@ -1,0 +1,14 @@
+[
+  {
+    "name": "CNN",
+    "accuracy": 0.8958,
+    "f1_weighted": 0.8964,
+    "roc_auc": 0.9894
+  },
+  {
+    "name": "SVM",
+    "accuracy": 0.8958,
+    "f1_weighted": 0.8949,
+    "roc_auc": 0.9926
+  }
+]
