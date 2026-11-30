@@ -172,7 +172,7 @@ def predict(audio_bytes, model_key, inv_label_map):
         model, mtype = load_model(model_key)
 
         if mtype == "keras_unavailable":
-            return None, "TensorFlow is not available in this environment. Please install TensorFlow to use CNN, or select SVM."
+            return None, "TensorFlow is not available in this environment. Please install TensorFlow to use CNN, or select SVM or Random Forest."
 
         if model is None:
             return None, f"Model '{model_key}' not found. Run the notebook to train it."
@@ -203,9 +203,10 @@ with st.sidebar:
     model_options = {
         "CNN": "cnn",
         "SVM": "svm",
+        "Random Forest": "random_forest",
     }
     if not TF_AVAILABLE:
-        st.info("TensorFlow is not installed — CNN requires local TensorFlow setup; SVM is ready to use.")
+        st.info("TensorFlow is not installed — CNN requires local TensorFlow setup; SVM and Random Forest are ready to use.")
 
     selected_label = st.selectbox("Select Model", list(model_options.keys()))
     selected_key   = model_options[selected_label]
@@ -214,8 +215,9 @@ with st.sidebar:
     st.markdown("---")
     st.markdown("**Available Models:**")
     all_models = {
-        "CNN (orig. notebook acc: 89.58%)": "cnn",
-        "SVM (orig. notebook acc: 89.58%)": "svm",
+        "CNN": "cnn",
+        "SVM": "svm",
+        "Random Forest": "random_forest",
     }
     for label, key in all_models.items():
         keras_p = os.path.join(MODELS_DIR, f"{key}.keras")
@@ -414,7 +416,7 @@ else:
 
     c1, c2, c3 = st.columns(3)
     for col, icon, title, desc in [
-        (c1, "🧠", "2 ML Models", "CNN (Deep Learning)\nSVM (Classical ML)"),
+        (c1, "🧠", "3 ML Models", "CNN (Deep Learning)\nSVM & Random Forest (Classical ML)"),
         (c2, "🎵", "Rich Features", "MFCC · Mel Spectrogram\nChroma · Tonnetz · ZCR"),
         (c3, "😊", "8 Emotions", "Happy · Sad · Angry · Calm\nFearful · Disgust · Surprised · Neutral"),
     ]:
